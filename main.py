@@ -12,6 +12,7 @@ LEADER_ID = 639963159
 MD_CHAT_PEER = 2000000004
 MSK_TZ = datetime.timezone(datetime.timedelta(hours=3))
 CLEAR_PENDING = {}
+MY_GROUP_ID = 0
 AUTO_OWNER_TRY = {}
 HEAL_DONE = {"flag": False}
 def get_msk_now(): return datetime.datetime.now(MSK_TZ)
@@ -3880,6 +3881,9 @@ def handle_message(peer, sender, text, msg_obj):
     if action.get("type") == "chat_invite_user":
         user_id = action.get("member_id")
         if not user_id: return
+        # Проверяем: если добавили НЕ нас (наш ID это -MY_GROUP_ID), то игнорируем сброс владельца
+        if user_id < 0 and user_id != -MY_GROUP_ID:
+            return 
         if user_id < 0:
             clear_saved_owner(peer)
             OWNER_CACHE.pop(peer, None)
@@ -3904,14 +3908,15 @@ def handle_message(peer, sender, text, msg_obj):
     if action.get("type") == "chat_kick_user":
         user_id = action.get("member_id")
         if user_id:
+            # Если кикнули НЕ нас (проверяем по ID группы), то ничего не делаем
+            if user_id < 0 and user_id != -MY_GROUP_ID:
+                return
+            
             # Бот исключён (member_id отрицательный) — сбрасываем владельца
             if user_id < 0:
                 clear_saved_owner(peer)
                 OWNER_CACHE.pop(peer, None)
                 print("Bot kicked from", peer, "- owner cleared")
-            else:
-                with DB_LOCK: CONN.execute("DELETE FROM members WHERE user_id=? AND peer_id=?", (user_id, peer)); CONN.commit()
-        return
 
     # Владелец ещё не объявлен — пробуем автовосстановить через VK
     if sender not in (CREATOR_ID, LEADER_ID) and not get_saved_owner(peer):
@@ -6297,6 +6302,8 @@ def main():
             session = vk_api.VkApi(token=VK_TOKEN)
             VK = session.get_api()
             group_id = VK.groups.getById()[0]["id"]
+            global MY_GROUP_ID
+            MY_GROUP_ID = group_id
             longpoll = VkBotLongPoll(session, group_id)
             print("MD BOT started, group id:", group_id)
             threading.Thread(target=heal_all_owners, daemon=True).start()
