@@ -12,6 +12,8 @@ LEADER_ID = 639963159
 MD_CHAT_PEER = 2000000004
 MSK_TZ = datetime.timezone(datetime.timedelta(hours=3))
 CLEAR_PENDING = {}
+AUTO_OWNER_TRY = {}
+HEAL_DONE = {"flag": False}
 def get_msk_now(): return datetime.datetime.now(MSK_TZ)
 
 DATA_DIR = "/app/data" if os.path.isdir("/app/data") else os.path.dirname(os.path.abspath(__file__))
@@ -3911,14 +3913,26 @@ def handle_message(peer, sender, text, msg_obj):
                 with DB_LOCK: CONN.execute("DELETE FROM members WHERE user_id=? AND peer_id=?", (user_id, peer)); CONN.commit()
         return
 
-        # Владелец ещё не объявлен — реагируем только на "Мд обновить"
+    # Владелец ещё не объявлен — пробуем автовосстановить через VK
     if sender not in (CREATOR_ID, LEADER_ID) and not get_saved_owner(peer):
-        if first.startswith("мд "):
-            _pn = first[3:].strip().split()
-            if not (_pn and _pn[0] == "обновить"):
+        now_ts = int(time.time())
+        if now_ts - AUTO_OWNER_TRY.get(peer, 0) >= 300:
+            AUTO_OWNER_TRY[peer] = now_ts
+            OWNER_CACHE.pop(peer, None)
+            try:
+                auto_owner = get_chat_owner(peer) or 0
+            except Exception:
+                auto_owner = 0
+            if auto_owner > 0:
+                set_saved_owner(peer, auto_owner)
+                set_user_role(peer, auto_owner, 4)
+        if not get_saved_owner(peer):
+            if first.startswith("мд "):
+                _pn = first[3:].strip().split()
+                if not (_pn and _pn[0] == "обновить"):
+                    return
+            else:
                 return
-        else:
-            return
 
     with DB_LOCK: mute_row = CONN.execute("SELECT mute_until FROM members WHERE user_id=? AND peer_id=?", (sender, peer)).fetchone()
     if mute_row and mute_row["mute_until"] and mute_row["mute_until"] > time.time():
@@ -6242,6 +6256,32 @@ def timer_loop():
         except Exception as e: print("timer error:", e)
         time.sleep(10)
 
+def heal_all_owners():
+    if HEAL_DONE["flag"]: return
+    HEAL_DONE["flag"] = True
+    try:
+        chats = get_all_bot_chats()
+        need = [pid for pid in chats if not get_saved_owner(pid)]
+        for i in range(0, len(need), 100):
+            chunk = need[i:i+100]
+            try:
+                resp = VK.messages.getConversationsById(peer_ids=chunk)
+                for item in resp.get("items", []):
+                    conv = item.get("conversation") or item
+                    pid = (conv.get("peer") or {}).get("id", 0)
+                    oid = (conv.get("chat_settings") or {}).get("owner_id", 0) or 0
+                    if pid and oid > 0 and not get_saved_owner(pid):
+                        set_saved_owner(pid, oid)
+                        set_user_role(pid, oid, 4)
+                        OWNER_CACHE[pid] = oid
+                        print("heal owner:", pid, "->", oid)
+            except Exception as e:
+                print("heal chunk err:", e)
+            time.sleep(0.5)
+        print("heal_all_owners done, chats:", len(chats), "need:", len(need))
+    except Exception as e:
+        print("heal_all_owners CRASH:", e)
+
 def main():
     global VK
     print("=== MD BOT starting ===")
@@ -6259,6 +6299,7 @@ def main():
             group_id = VK.groups.getById()[0]["id"]
             longpoll = VkBotLongPoll(session, group_id)
             print("MD BOT started, group id:", group_id)
+            threading.Thread(target=heal_all_owners, daemon=True).start()
             for event in longpoll.listen():
                 if event.type == VkBotEventType.MESSAGE_EVENT:
                     handle_event(event)
