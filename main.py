@@ -238,10 +238,16 @@ def is_md_member(user_id):
             for item in members_resp.get("items", []):
                 mid = int(item.get("member_id", 0))
                 if mid > 0: members.add(mid)
-            MD_MEMBERS_CACHE["time"] = now; MD_MEMBERS_CACHE["members"] = members
-        except: pass
+            if members:
+                MD_MEMBERS_CACHE["time"] = now
+                MD_MEMBERS_CACHE["members"] = members
+        except Exception as e:
+            print("is_md_member VK err:", e)
+    # если кэш пустой (VK не ответил) — не блокируем
+    if not MD_MEMBERS_CACHE["members"]:
+        return True
     return user_id in MD_MEMBERS_CACHE["members"]
-
+    
 def is_inspector(user_id): return get_setting(0, "inspector_{}".format(user_id), "0") == "1"
 def is_auctioneer(user_id): return get_setting(0, "auctioneer_{}".format(user_id), "0") == "1"
 def get_all_auctioneers():
@@ -1334,27 +1340,29 @@ def is_subscribed_to_group(user_id):
     if user_id in (CREATOR_ID, LEADER_ID): return True
     now = time.time()
     cached = SUB_CACHE.get(user_id)
-    if cached and now - cached[0] < 30:  # кэш 30 секунд
+    if cached and now - cached[0] < 30:
         return cached[1]
     res = None
     try:
         gid = GROUP_ID_CACHE.get("id") or 0
         if not gid:
             try: gid = VK.groups.getById()[0]["id"]; GROUP_ID_CACHE["id"] = gid
-            except: pass
+            except Exception as e:
+                print("getById err:", e)
         if gid:
             r = VK.groups.isMember(group_id=gid, user_id=user_id)
-            res = bool(r)
+            if r is True:
+                res = True
+            # False/None от VK — НЕ считаем поводом для блокировки
     except Exception as e:
         print("is_subscribed_to_group VK err:", e)
     if res is None:
-        # Фолбэк на список подписчиков из кэша
         try:
             subs = get_group_members_set()
             if subs: res = user_id in subs
         except: pass
     if res is None:
-        res = True  # совсем ничего не смогли — не блокируем
+        res = True
     SUB_CACHE[user_id] = (now, res)
     return res
 
