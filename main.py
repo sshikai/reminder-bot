@@ -3409,8 +3409,8 @@ def handle_event(event):
             cats3 = [{"action": {"type": "callback", "label": "🔥", "payload": json.dumps({"cmd": "top_streaks", "page": 1})}, "color": "primary" if top_type=="streaks" else "secondary"}]
             edit_msg("\n".join(lines), {"inline": True, "buttons": [cats1, cats2, cats3, nav]}); snackbar("📄"); return
 
-    if cmd in ["help_general", "help_systems", "help_manage", "help_remind", "help_polls", "help_admin", "help_moderator", "help_main_admin", "help_owner", "help_br", "help_games", "help_md", "help_back", "help_back_main", "help_sk", "help_wh"]:
-        checks = {"help_systems": is_admin, "help_manage": is_moderator, "help_moderator": is_moderator, "help_admin": is_admin, "help_main_admin": is_main_admin, "help_owner": is_owner, "help_remind": is_admin, "help_polls": is_admin, "help_md": is_md_member, "help_wh": is_admin}
+        if cmd in ["help_general", "help_systems", "help_manage", "help_remind", "help_polls", "help_admin", "help_moderator", "help_main_admin", "help_owner", "help_br", "help_games", "help_md", "help_back", "help_back_main", "help_sk", "help_wh"]:
+            checks = {"help_systems": is_admin, "help_manage": is_moderator, "help_moderator": is_moderator, "help_admin": is_admin, "help_main_admin": is_main_admin, "help_owner": is_owner, "help_remind": is_admin, "help_polls": is_admin, "help_md": is_md_member, "help_wh": is_admin}
             if cmd in checks:
                 fn = checks[cmd]; ok = fn(user_id) if cmd == "help_md" else fn(user_id, peer_id)
                 if not ok: snackbar("У вас нет прав⛔️"); return
