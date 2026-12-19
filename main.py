@@ -3409,28 +3409,28 @@ def handle_event(event):
             cats3 = [{"action": {"type": "callback", "label": "🔥", "payload": json.dumps({"cmd": "top_streaks", "page": 1})}, "color": "primary" if top_type=="streaks" else "secondary"}]
             edit_msg("\n".join(lines), {"inline": True, "buttons": [cats1, cats2, cats3, nav]}); snackbar("📄"); return
 
-        if cmd in ["help_general", "help_systems", "help_manage", "help_remind", "help_polls", "help_admin", "help_moderator", "help_main_admin", "help_owner", "help_br", "help_games", "help_md", "help_back", "help_back_main", "help_sk", "help_wh"]:
-            checks = {"help_systems": is_admin, "help_manage": is_moderator, "help_moderator": is_moderator, "help_admin": is_admin, "help_main_admin": is_main_admin, "help_owner": is_owner, "help_remind": is_admin, "help_polls": is_admin, "help_md": is_md_member, "help_wh": is_admin}
-            if cmd in checks:
-                fn = checks[cmd]; ok = fn(user_id) if cmd == "help_md" else fn(user_id, peer_id)
-                if not ok: snackbar("У вас нет прав⛔️"); return
-            if cmd in ["help_back", "help_back_main"]: message_text = "📖 Команды MD BOT"; kb_dict = get_help_main_buttons()
-            elif cmd == "help_general": message_text = HELP_GENERAL_TEXT; kb_dict = get_help_back_button()
-            elif cmd == "help_systems": message_text = "⚙️ Системы MD:\nВыберите раздел:"; kb_dict = get_help_systems_buttons()
-            elif cmd == "help_manage": message_text = "🎛 Управление:\nВыберите роль:"; kb_dict = get_help_manage_buttons()
-            elif cmd == "help_sk": message_text = HELP_SK_TEXT; kb_dict = get_help_back_to_systems()
-            elif cmd == "help_wh": message_text = WH_HELP_TEXT; kb_dict = get_help_back_to_systems()
-            elif cmd == "help_remind": message_text = HELP_REMIND_TEXT; kb_dict = get_help_back_to_systems()
-            elif cmd == "help_polls": message_text = HELP_POLLS_TEXT; kb_dict = get_help_back_to_systems()
-            elif cmd == "help_admin": message_text = HELP_ADMIN_TEXT; kb_dict = get_help_back_to_manage()
-            elif cmd == "help_moderator": message_text = HELP_MODERATOR_TEXT; kb_dict = get_help_back_to_manage()
-            elif cmd == "help_main_admin": message_text = HELP_MAIN_ADMIN_TEXT; kb_dict = get_help_back_to_manage()
-            elif cmd == "help_owner": message_text = HELP_OWNER_TEXT; kb_dict = get_help_back_to_manage()
-            elif cmd == "help_br": message_text = HELP_BR_TEXT; kb_dict = get_help_back_button()
-            elif cmd == "help_games": message_text = HELP_GAMES_TEXT; kb_dict = get_help_back_button()
-            elif cmd == "help_md": message_text = HELP_MD_TEXT; kb_dict = get_help_back_button()
-            else: return
-            edit_msg(message_text, kb_dict); snackbar("✅"); return
+            if cmd in ["help_general", "help_systems", "help_manage", "help_remind", "help_polls", "help_admin", "help_moderator", "help_main_admin", "help_owner", "help_br", "help_games", "help_md", "help_back", "help_back_main", "help_sk", "help_wh"]:
+                checks = {"help_systems": is_admin, "help_manage": is_moderator, "help_moderator": is_moderator, "help_admin": is_admin, "help_main_admin": is_main_admin, "help_owner": is_owner, "help_remind": is_admin, "help_polls": is_admin, "help_md": is_md_member, "help_wh": is_admin}
+                if cmd in checks:
+                    fn = checks[cmd]; ok = fn(user_id) if cmd == "help_md" else fn(user_id, peer_id)
+                    if not ok: snackbar("У вас нет прав⛔️"); return
+                if cmd in ["help_back", "help_back_main"]: message_text = "📖 Команды MD BOT"; kb_dict = get_help_main_buttons()
+                elif cmd == "help_general": message_text = HELP_GENERAL_TEXT; kb_dict = get_help_back_button()
+                elif cmd == "help_systems": message_text = "⚙️ Системы MD:\nВыберите раздел:"; kb_dict = get_help_systems_buttons()
+                elif cmd == "help_manage": message_text = "🎛 Управление:\nВыберите роль:"; kb_dict = get_help_manage_buttons()
+                elif cmd == "help_sk": message_text = HELP_SK_TEXT; kb_dict = get_help_back_to_systems()
+                elif cmd == "help_wh": message_text = WH_HELP_TEXT; kb_dict = get_help_back_to_systems()
+                elif cmd == "help_remind": message_text = HELP_REMIND_TEXT; kb_dict = get_help_back_to_systems()
+                elif cmd == "help_polls": message_text = HELP_POLLS_TEXT; kb_dict = get_help_back_to_systems()
+                elif cmd == "help_admin": message_text = HELP_ADMIN_TEXT; kb_dict = get_help_back_to_manage()
+                elif cmd == "help_moderator": message_text = HELP_MODERATOR_TEXT; kb_dict = get_help_back_to_manage()
+                elif cmd == "help_main_admin": message_text = HELP_MAIN_ADMIN_TEXT; kb_dict = get_help_back_to_manage()
+                elif cmd == "help_owner": message_text = HELP_OWNER_TEXT; kb_dict = get_help_back_to_manage()
+                elif cmd == "help_br": message_text = HELP_BR_TEXT; kb_dict = get_help_back_button()
+                elif cmd == "help_games": message_text = HELP_GAMES_TEXT; kb_dict = get_help_back_button()
+                elif cmd == "help_md": message_text = HELP_MD_TEXT; kb_dict = get_help_back_button()
+                else: return
+                edit_msg(message_text, kb_dict); snackbar("✅"); return
     except Exception as e: print("event error:", e)
 
 # ===== КАЛЬКУЛЯТОР CALLBACK =====
