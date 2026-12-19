@@ -49,7 +49,7 @@ DICE_PHRASES = ["Фортуна повернулась к тебе самым н
 LEADER_BDAY_TEXT = "Дорогой лидер Million Dollars🎉\nОт лица всего состава поздравляю тебя с днем рождения!\n\nСпасибо за твой огромный вклад в развитие Million Dollars и за то, что собрал под одним крылом таких крутых ребят.\n\nЖелаем тебе железобетонного терпения, преданных замов, огромного онлайна и чтобы никто не портил тебе настроение. Пусть наша семья гремит по всему серверу! 💰\n\n{mention}"
 DEFAULT_BDAY_TEXT = "Поздравляем {mention}. У него сегодня день рождения!"
 
-VALID_COMMANDS = ["команды","админы","участник","участники","ники","ник","пред","снять_пред","лимит_предов","кд_предов","старт_контроль","стоп_контроль","время_опросов","защита","-защита","бан","разбан","баны","адмчат","admg","номер_чата","текст_др","создать","список","удалить","редактировать","включить","отключить","развернуть","назначить","снять","голоса","тишина","тишина_офф","проверка_опроса","бр","мут","снять_мут","муты","преды","предлист","статус","статусы","проверка","кости","объява","обьява","объявы","обьявы","объяв","обьяв","кд_объяв","кд_обьяв","топ","браки","брак","развод","онлайн","др","кто","кто_я","инфа","монетка","+правила","-правила","правила","+приветствие","-приветствие","приветствие","значок","удалить_значок","значки","кнб","кн","чистка","айди","запретить_игры","разрешить_игры","очистить_топ","карта","карта_редактировать","редактор_карты","очистить_карту","запретить_редактор","разрешить_редактор","перекуп","обновить","бу","шинка","наказания","ск_отчет","система_ск","ск_проверка","суммы_ск","изменить_сумму_ск","обнулить_отчеты_ск"]
+VALID_COMMANDS = ["команды","админы","участник","участники","ники","ник","пред","снять_пред","лимит_предов","кд_предов","старт_контроль","стоп_контроль","время_опросов","защита","-защита","бан","разбан","баны","адмчат","admg","номер_чата","текст_др","создать","список","удалить","редактировать","включить","отключить","развернуть","назначить","снять","голоса","тишина","тишина_офф","проверка_опроса","бр","мут","снять_мут","муты","преды","предлист","статус","статусы","проверка","кости","объява","обьява","объявы","обьявы","объяв","обьяв","кд_объяв","кд_обьяв","топ","браки","брак","развод","онлайн","др","кто","кто_я","инфа","монетка","+правила","-правила","правила","+приветствие","-приветствие","приветствие","значок","удалить_значок","значки","кнб","кн","чистка","айди","запретить_игры","разрешить_игры","очистить_топ","карта","карта_редактировать","редактор_карты","очистить_карту","запретить_редактор","разрешить_редактор","перекуп","обновить","бу","шинка","наказания","ск_отчет","система_ск","ск_проверка","суммы_ск","изменить_сумму_ск","обнулить_отчеты_ск", "старт_склад ", "стоп_склад ", "старт_ап ", "стоп_ап ", "фуллеры ", "механики ", "+фуллер ", "-фуллер ", "+механик ", "-механик ", "+ап ", "+фулл ", "перемешать_список ", "рабы ", "инфо_склада ", "инфо_ап "]
 ROLE_NAMES = {0:"Участник", 1:"👮‍️ Модератор", 2:"🛡 Админ", 3:"🥷 Главный Админ", 4:"👑 Владелец"}
 RU_MONTHS = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]
 NUM_EMOJI = ["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"]
@@ -2247,7 +2247,7 @@ def execute_top_clean(peer, targets, top_types):
 
 def get_help_main_buttons():
     return {"inline": True, "buttons": [[{"action": {"type": "callback", "label": "Общие", "payload": json.dumps({"cmd": "help_general"})}, "color": "primary"}, {"action": {"type": "callback", "label": "Системы MD", "payload": json.dumps({"cmd": "help_systems"})}, "color": "negative"}], [{"action": {"type": "callback", "label": "BLACK RUSSIA", "payload": json.dumps({"cmd": "help_br"})}, "color": "positive"}, {"action": {"type": "callback", "label": "Управление", "payload": json.dumps({"cmd": "help_manage"})}, "color": "negative"}], [{"action": {"type": "callback", "label": "Игровые", "payload": json.dumps({"cmd": "help_games"})}, "color": "positive"}, {"action": {"type": "callback", "label": "MD", "payload": json.dumps({"cmd": "help_md"})}, "color": "negative"}]]}
-def get_help_systems_buttons(): return {"inline": True, "buttons": [[{"action": {"type": "callback", "label": "Напоминалка", "payload": json.dumps({"cmd": "help_remind"})}, "color": "primary"}, {"action": {"type": "callback", "label": "Опросы", "payload": json.dumps({"cmd": "help_polls"})}, "color": "primary"}], [{"action": {"type": "callback", "label": "СК", "payload": json.dumps({"cmd": "help_sk"})}, "color": "primary"}], [{"action": {"type": "callback", "label": "Назад🌀", "payload": json.dumps({"cmd": "help_back"})}, "color": "secondary"}]]}
+def get_help_systems_buttons(): return {"inline": True, "buttons": [[{"action": {"type": "callback", "label": "Напоминалка", "payload": json.dumps({"cmd": "help_remind"})}, "color": "primary"}, {"action": {"type": "callback", "label": "Опросы", "payload": json.dumps({"cmd": "help_polls"})}, "color": "primary"}], [{"action": {"type": "callback", "label": "СК", "payload": json.dumps({"cmd": "help_sk"})}, "color": "primary"}, {"action": {"type": "callback", "label": "🔨А/п / Склад", "payload": json.dumps({"cmd": "help_wh"})}, "color": "primary"}], [{"action": {"type": "callback", "label": "Назад🌀", "payload": json.dumps({"cmd": "help_back"})}, "color": "secondary"}]]}
 def get_help_manage_buttons(): return {"inline": True, "buttons": [[{"action": {"type": "callback", "label": "Владелец", "payload": json.dumps({"cmd": "help_owner"})}, "color": "negative"}, {"action": {"type": "callback", "label": "Главный Админ", "payload": json.dumps({"cmd": "help_main_admin"})}, "color": "negative"}], [{"action": {"type": "callback", "label": "Администратор", "payload": json.dumps({"cmd": "help_admin"})}, "color": "negative"}, {"action": {"type": "callback", "label": "Модератор", "payload": json.dumps({"cmd": "help_moderator"})}, "color": "negative"}], [{"action": {"type": "callback", "label": "Назад🌀", "payload": json.dumps({"cmd": "help_back_main"})}, "color": "secondary"}]]}
 def get_help_back_button(): return {"inline": True, "buttons": [[{"action": {"type": "callback", "label": "Назад🌀", "payload": json.dumps({"cmd": "help_back"})}, "color": "secondary"}]]}
 def get_help_back_to_manage(): return {"inline": True, "buttons": [[{"action": {"type": "callback", "label": "Назад🌀", "payload": json.dumps({"cmd": "help_manage"})}, "color": "secondary"}]]}
@@ -3409,8 +3409,8 @@ def handle_event(event):
             cats3 = [{"action": {"type": "callback", "label": "🔥", "payload": json.dumps({"cmd": "top_streaks", "page": 1})}, "color": "primary" if top_type=="streaks" else "secondary"}]
             edit_msg("\n".join(lines), {"inline": True, "buttons": [cats1, cats2, cats3, nav]}); snackbar("📄"); return
 
-        if cmd in ["help_general", "help_systems", "help_manage", "help_remind", "help_polls", "help_admin", "help_moderator", "help_main_admin", "help_owner", "help_br", "help_games", "help_md", "help_back", "help_back_main", "help_sk"]:
-            checks = {"help_systems": is_admin, "help_manage": is_moderator, "help_moderator": is_moderator, "help_admin": is_admin, "help_main_admin": is_main_admin, "help_owner": is_owner, "help_remind": is_admin, "help_polls": is_admin, "help_md": is_md_member}
+    if cmd in ["help_general", "help_systems", "help_manage", "help_remind", "help_polls", "help_admin", "help_moderator", "help_main_admin", "help_owner", "help_br", "help_games", "help_md", "help_back", "help_back_main", "help_sk", "help_wh"]:
+        checks = {"help_systems": is_admin, "help_manage": is_moderator, "help_moderator": is_moderator, "help_admin": is_admin, "help_main_admin": is_main_admin, "help_owner": is_owner, "help_remind": is_admin, "help_polls": is_admin, "help_md": is_md_member, "help_wh": is_admin}
             if cmd in checks:
                 fn = checks[cmd]; ok = fn(user_id) if cmd == "help_md" else fn(user_id, peer_id)
                 if not ok: snackbar("У вас нет прав⛔️"); return
@@ -3419,6 +3419,7 @@ def handle_event(event):
             elif cmd == "help_systems": message_text = "⚙️ Системы MD:\nВыберите раздел:"; kb_dict = get_help_systems_buttons()
             elif cmd == "help_manage": message_text = "🎛 Управление:\nВыберите роль:"; kb_dict = get_help_manage_buttons()
             elif cmd == "help_sk": message_text = HELP_SK_TEXT; kb_dict = get_help_back_to_systems()
+            elif cmd == "help_wh": message_text = WH_HELP_TEXT; kb_dict = get_help_back_to_systems()
             elif cmd == "help_remind": message_text = HELP_REMIND_TEXT; kb_dict = get_help_back_to_systems()
             elif cmd == "help_polls": message_text = HELP_POLLS_TEXT; kb_dict = get_help_back_to_systems()
             elif cmd == "help_admin": message_text = HELP_ADMIN_TEXT; kb_dict = get_help_back_to_manage()
@@ -4863,6 +4864,130 @@ def handle_message(peer, sender, text, msg_obj):
         if get_setting(peer, "card_edit_disabled", "0") == "1": send_msg(peer, "❌ Редактор карт запрещён, используйте в ЛС."); return
         open_edit_menu(peer, sender)
     elif cmd == "очистить_карту": do_clear_card_command(peer, sender, args)
+    elif cmd == "старт_склад":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_wh", "0") == "1": send_msg(peer, "ℹ️ Система склада уже включена."); return
+        probs = []
+        if not wh_get_list(peer, "wh"): probs.append("список фуллеров пуст (добавьте: Мд +фуллер @юз)")
+        if not (get_setting(peer, "wh_info_wh_cmid", "") or get_setting(peer, "wh_info_wh_text", "")): probs.append("не установлена информация склада (Мд инфо склада — ответом на сообщение)")
+        if probs: send_msg(peer, "❌ Не могу запустить систему склада:\n- " + "\n- ".join(probs)); return
+        set_setting(peer, "wh_en_wh", "1"); set_setting(peer, "wh_idx_wh", "0"); set_setting(peer, "wh_last_week", wh_monday_str())
+        send_msg(peer, "✅ Система склада запущена! Очередь пойдёт с начала списка.")
+        wh_assign_one(peer, "wh"); return
+    elif cmd == "старт_ап":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_ap", "0") == "1": send_msg(peer, "ℹ️ Система ап уже включена."); return
+        probs = []
+        if not wh_get_list(peer, "ap"): probs.append("список механиков пуст (добавьте: Мд +механик @юз)")
+        if not (get_setting(peer, "wh_info_ap_cmid", "") or get_setting(peer, "wh_info_ap_text", "")): probs.append("не установлена информация ап (Мд инфо ап — ответом на сообщение)")
+        if probs: send_msg(peer, "❌ Не могу запустить систему ап:\n- " + "\n- ".join(probs)); return
+        set_setting(peer, "wh_en_ap", "1"); set_setting(peer, "wh_idx_ap", "0"); set_setting(peer, "wh_last_week", wh_monday_str())
+        send_msg(peer, "✅ Система ап запущена! Очередь пойдёт с начала списка.")
+        wh_assign_one(peer, "ap"); return
+    elif cmd == "стоп_склад":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_wh", "0") != "1": send_msg(peer, "ℹ️ Система склада уже остановлена."); return
+        set_setting(peer, "wh_en_wh", "0"); set_setting(peer, "wh_cur_wh", "0")
+        send_msg(peer, "⛔ Система склада остановлена. При следующем старте очередь пойдёт с начала."); return
+    elif cmd == "стоп_ап":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_ap", "0") != "1": send_msg(peer, "ℹ️ Система ап уже остановлена."); return
+        set_setting(peer, "wh_en_ap", "0"); set_setting(peer, "wh_cur_ap", "0")
+        send_msg(peer, "⛔ Система ап остановлена. При следующем старте очередь пойдёт с начала."); return
+    elif cmd == "фуллеры":
+        if not admin: send_msg(peer, "⛔"); return
+        lst = wh_get_list(peer, "wh")
+        if not lst: send_msg(peer, "📝 Очередь фуллеров пуста.\nДобавить: Мд +фуллер @юз"); return
+        lines = ["Очередь фуллеров:"]
+        for i, uid in enumerate(lst, 1): lines.append("{}. {} - {}".format(i, silent_mention(uid), wh_get_nick(peer, uid)))
+        send_msg(peer, "\n".join(lines)); return
+    elif cmd == "механики":
+        if not admin: send_msg(peer, "⛔"); return
+        lst = wh_get_list(peer, "ap")
+        if not lst: send_msg(peer, "📝 Очередь механиков пуста.\nДобавить: Мд +механик @юз"); return
+        lines = ["Очередь механиков:"]
+        for i, uid in enumerate(lst, 1): lines.append("{}. {} - {}".format(i, silent_mention(uid), wh_get_nick(peer, uid)))
+        send_msg(peer, "\n".join(lines)); return
+    elif cmd in ("+фуллер", "-фуллер", "+механик", "-механик"):
+        if not admin: send_msg(peer, "⛔"); return
+        kind = "wh" if cmd.endswith("фуллер") else "ap"
+        word = "фуллеров" if kind == "wh" else "механиков"
+        targets = extract_targets(" ".join(args), reply_from)
+        if not targets: send_msg(peer, "❌ Формат: Мд {} @юз".format(cmd)); return
+        t = targets[0]; lst = wh_get_list(peer, kind)
+        if cmd.startswith("+"):
+            if t in lst: send_msg(peer, "ℹ️ {} уже в списке {}.".format(silent_mention_badge(t, peer), word)); return
+            lst.append(t); wh_set_list(peer, kind, lst)
+            send_msg(peer, "✅ {} добавлен в конец очереди {}.".format(silent_mention_badge(t, peer), word)); return
+        if t not in lst: send_msg(peer, "ℹ️ {} нет в списке {}.".format(silent_mention_badge(t, peer), word)); return
+        lst.remove(t); wh_set_list(peer, kind, lst)
+        msg = "✅ {} убран из очереди {}.".format(silent_mention_badge(t, peer), word)
+        if int(get_setting(peer, "wh_cur_" + kind, "0") or 0) == t:
+            set_setting(peer, "wh_cur_" + kind, "0")
+            msg += "\n⚠️ Он был назначен на эту неделю — должность освобождена."
+        send_msg(peer, msg); return
+    elif cmd == "+ап":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_ap", "0") != "1": send_msg(peer, "❌ Система ап не запущена (Мд старт ап)."); return
+        targets = extract_targets(" ".join(args), reply_from)
+        if not targets: send_msg(peer, "❌ Формат: Мд +ап @юз"); return
+        t = targets[0]; al = wh_get_list(peer, "ap")
+        if t not in al: send_msg(peer, "❌ {} нет в списке механиков.".format(silent_mention_badge(t, peer))); return
+        if t == int(get_setting(peer, "wh_cur_wh", "0") or 0): send_msg(peer, "❌ {} на этой неделе фуллер — нельзя ставить его механиком.".format(silent_mention_badge(t, peer))); return
+        cur = int(get_setting(peer, "wh_cur_ap", "0") or 0)
+        if cur == t: send_msg(peer, "ℹ️ {} уже механик на этой неделе.".format(silent_mention_badge(t, peer))); return
+        i_t = al.index(t)
+        if cur and cur in al:
+            i_c = al.index(cur); al[i_c], al[i_t] = al[i_t], al[i_c]; wh_set_list(peer, "ap", al)
+            set_setting(peer, "wh_idx_ap", str(i_c))
+        else:
+            set_setting(peer, "wh_idx_ap", str(i_t))
+        set_setting(peer, "wh_cur_ap", str(t))
+        send_msg(peer, "✅ Механик на эту неделю заменён: {} (в списке он поменялся местами с прошлым механиком).".format(silent_mention_badge(t, peer))); return
+    elif cmd == "+фулл":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_wh", "0") != "1": send_msg(peer, "❌ Система склада не запущена (Мд старт склад)."); return
+        targets = extract_targets(" ".join(args), reply_from)
+        if not targets: send_msg(peer, "❌ Формат: Мд +фулл @юз"); return
+        t = targets[0]; fl = wh_get_list(peer, "wh")
+        if t not in fl: send_msg(peer, "❌ {} нет в списке фуллеров.".format(silent_mention_badge(t, peer))); return
+        if t == int(get_setting(peer, "wh_cur_ap", "0") or 0): send_msg(peer, "❌ {} на этой неделе механик — нельзя ставить его фуллером.".format(silent_mention_badge(t, peer))); return
+        cur = int(get_setting(peer, "wh_cur_wh", "0") or 0)
+        if cur == t: send_msg(peer, "ℹ️ {} уже фуллер на этой неделе.".format(silent_mention_badge(t, peer))); return
+        i_t = fl.index(t)
+        if cur and cur in fl:
+            i_c = fl.index(cur); fl[i_c], fl[i_t] = fl[i_t], fl[i_c]; wh_set_list(peer, "wh", fl)
+            set_setting(peer, "wh_idx_wh", str(i_c))
+        else:
+            set_setting(peer, "wh_idx_wh", str(i_t))
+        set_setting(peer, "wh_cur_wh", str(t))
+        send_msg(peer, "✅ Фуллер на эту неделю заменён: {} (в списке он поменялся местами с прошлым фуллером).".format(silent_mention_badge(t, peer))); return
+    elif cmd == "перемешать_список":
+        if not admin: send_msg(peer, "⛔"); return
+        if get_setting(peer, "wh_en_wh", "0") == "1" or get_setting(peer, "wh_en_ap", "0") == "1":
+            send_msg(peer, "❌ Списки можно перемешивать только при остановленных системах (Мд стоп склад / Мд стоп ап)."); return
+        fl = wh_get_list(peer, "wh"); al = wh_get_list(peer, "ap")
+        if not fl and not al: send_msg(peer, "📝 Оба списка пусты."); return
+        random.shuffle(fl); random.shuffle(al)
+        wh_set_list(peer, "wh", fl); wh_set_list(peer, "ap", al)
+        send_msg(peer, "✅ Списки фуллеров и механиков перемешаны."); return
+    elif cmd == "рабы":
+        if not admin: send_msg(peer, "⛔"); return
+        cur_ap = int(get_setting(peer, "wh_cur_ap", "0") or 0); cur_wh = int(get_setting(peer, "wh_cur_wh", "0") or 0)
+        def _w(uid): return "{} [{}]".format(silent_mention(uid), wh_get_nick(peer, uid)) if uid else "не назначен"
+        send_msg(peer, "Рабочие данной недели:\nМеханик - {}\nФуллер - {}".format(_w(cur_ap), _w(cur_wh))); return
+    elif cmd in ("инфо_склада", "инфо_ап"):
+        if not admin: send_msg(peer, "⛔"); return
+        ck = "wh" if cmd == "инфо_склада" else "ap"
+        rep = msg_obj.get("reply_message", {}) or {}
+        if not isinstance(rep, dict) or not rep.get("conversation_message_id"):
+            send_msg(peer, "❌ Ответьте этой командой на сообщение с информацией."); return
+        set_setting(peer, "wh_info_" + ck + "_cmid", str(int(rep.get("conversation_message_id"))))
+        set_setting(peer, "wh_info_" + ck + "_peer", str(peer))
+        set_setting(peer, "wh_info_" + ck + "_text", (rep.get("text") or "")[:4000])
+        set_setting(peer, "wh_info_" + ck + "_att", parse_reply_attachments(rep))
+        send_msg(peer, "✅ Информация {} установлена — бот будет пересылать её каждому новому назначенному.".format("склада" if ck == "wh" else "ап")); return
+
 
 # ===== СИСТЕМА Б/У АВТОМОБИЛЕЙ =====
 BU_CATALOG_VERSION = "2"
@@ -6072,6 +6197,56 @@ def _sk_do_summary(peer):
         CONN.execute("DELETE FROM sk_reports WHERE peer_id=?", (peer,))
         CONN.execute("DELETE FROM sk_wallets WHERE peer_id=?", (peer,))
         CONN.commit()
+===== СИСТЕМА А/П и СКЛАД =====
+WH_HELP_TEXT = ("🔨А/п / Склад\n\n🎯Команды старта/остановки системы:\nМд старт/стоп склад\nМд старт/стоп ап\n\n⚙️Команды взаимодействия с рабочими:\nМд фуллеры - список фуллеров.\nМд механики - список механиков.\nМд -+фуллер - добавить/убрать фуллера из списка.\nМд -+механик - добавить/убрать механика из списка.\nМд +ап - принудительно меняет ответственного механика.\nМд +фулл - принудительно меняет ответственного фуллера.\nМд перемешать список - меняет местами людей в списках.\n\nℹ️Команды с информацией:\nМд рабы - показывает назначенных механика и фуллера.\nМд инфо склада - ответом на сообщение устанавливает информацию.\nМд инфо ап - ответом на сообщение устанавливает информацию.")
+def wh_get_list(peer, kind):
+    try:
+        lst = json.loads(get_setting(peer, "wh_list_" + kind, "[]") or "[]")
+        return [int(x) for x in lst if str(x).lstrip("-").isdigit()]
+    except Exception:
+        return []
+def wh_set_list(peer, kind, lst):
+    set_setting(peer, "wh_list_" + kind, json.dumps(lst))
+def wh_get_nick(peer, uid):
+    with DB_LOCK:
+        row = CONN.execute("SELECT nickname FROM members WHERE user_id=? AND peer_id=?", (uid, peer)).fetchone()
+    return (row["nickname"] if row and row["nickname"] else "Неизвестно")
+def wh_monday_str(dt=None):
+    dt = dt or get_msk_now()
+    return (dt - datetime.timedelta(days=dt.weekday())).strftime("%Y-%m-%d")
+def wh_assign_one(peer, kind, announce=True):
+    lst = wh_get_list(peer, kind)
+    other = int(get_setting(peer, ("wh_cur_ap" if kind == "wh" else "wh_cur_wh"), "0") or 0)
+    if not lst:
+        set_setting(peer, "wh_cur_" + kind, "0"); return 0
+    idx = int(get_setting(peer, "wh_idx_" + kind, "0") or 0) % len(lst)
+    worker = lst[idx]
+    if worker and worker == other:
+        if len(lst) > 1:
+            nidx = (idx + 1) % len(lst)
+            lst[idx], lst[nidx] = lst[nidx], lst[idx]
+            wh_set_list(peer, kind, lst)
+            worker = lst[idx]
+        else:
+            worker = 0
+    set_setting(peer, "wh_cur_" + kind, str(worker))
+    if not announce: return worker
+    if not worker:
+        send_msg(peer, "⚠️ Некого назначить {}: единственный кандидат уже занимает вторую должность.".format("фуллера" if kind == "wh" else "механика"))
+        return 0
+    role = "фуллером" if kind == "wh" else "механиком"
+    send_msg(peer, "{} - {}.\nТы назначен {} на эту неделю, желаю удачи!😉".format(mention(worker), wh_get_nick(peer, worker), role))
+    cmid = get_setting(peer, "wh_info_" + kind + "_cmid", ""); ipid = get_setting(peer, "wh_info_" + kind + "_peer", "")
+    okf = False
+    if cmid and ipid:
+        fj = json.dumps({"peer_id": int(ipid), "conversation_message_ids": [int(cmid)]})
+        try:
+            VK.messages.send(peer_id=peer, message=mention(worker), forward=fj, random_id=random.getrandbits(31)); okf = True
+        except Exception as e: print("wh forward err:", e)
+    if not okf:
+        txt = get_setting(peer, "wh_info_" + kind + "_text", ""); att = get_setting(peer, "wh_info_" + kind + "_att", "")
+        if txt or att: send_msg(peer, mention(worker) + ("\n\n" + txt if txt else ""), attachments=att or None)
+    return worker
 
 def timer_loop():
     while True:
@@ -6176,7 +6351,24 @@ def timer_loop():
                     if nt >= dm["end_time"]: CONN.execute("DELETE FROM dice_mentions WHERE id=?", (dm["id"],))
                     else: CONN.execute("UPDATE dice_mentions SET next_trigger=? WHERE id=?", (nt, dm["id"]))
                 CONN.commit()
-
+        if now_msk.weekday() == 0 and now_msk.hour == 0 and now_msk.minute == 0:
+            monday_str = now_msk.strftime("%Y-%m-%d")
+            try:
+                with DB_LOCK:
+                    wh_peers = CONN.execute("SELECT DISTINCT peer_id FROM settings WHERE peer_id>=2000000000 AND ((key='wh_en_wh' AND value='1') OR (key='wh_en_ap' AND value='1'))").fetchall()
+                for pr in wh_peers:
+                    pid = int(pr["peer_id"])
+                    if get_setting(pid, "wh_last_week", "") == monday_str: continue
+                    set_setting(pid, "wh_last_week", monday_str)
+                    for kind in ("wh", "ap"):
+                        if get_setting(pid, "wh_en_" + kind, "0") != "1": continue
+                        lst = wh_get_list(pid, kind)
+                        if lst:
+                            idx = int(get_setting(pid, "wh_idx_" + kind, "0") or 0)
+                            set_setting(pid, "wh_idx_" + kind, str((idx + 1) % len(lst)))
+                    if get_setting(pid, "wh_en_wh", "0") == "1": wh_assign_one(pid, "wh")
+                    if get_setting(pid, "wh_en_ap", "0") == "1": wh_assign_one(pid, "ap")
+            except Exception as e: print("wh rotate err:", e)
             with DB_LOCK:
                 peers = CONN.execute("SELECT DISTINCT peer_id FROM reminders").fetchall()
                 bday_peers = CONN.execute("SELECT DISTINCT peer_id FROM members").fetchall()
