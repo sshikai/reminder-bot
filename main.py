@@ -6351,24 +6351,24 @@ def timer_loop():
                     if nt >= dm["end_time"]: CONN.execute("DELETE FROM dice_mentions WHERE id=?", (dm["id"],))
                     else: CONN.execute("UPDATE dice_mentions SET next_trigger=? WHERE id=?", (nt, dm["id"]))
                 CONN.commit()
-        if now_msk.weekday() == 0 and now_msk.hour == 0 and now_msk.minute == 0:
-            monday_str = now_msk.strftime("%Y-%m-%d")
-            try:
-                with DB_LOCK:
-                    wh_peers = CONN.execute("SELECT DISTINCT peer_id FROM settings WHERE peer_id>=2000000000 AND ((key='wh_en_wh' AND value='1') OR (key='wh_en_ap' AND value='1'))").fetchall()
-                for pr in wh_peers:
-                    pid = int(pr["peer_id"])
-                    if get_setting(pid, "wh_last_week", "") == monday_str: continue
-                    set_setting(pid, "wh_last_week", monday_str)
-                    for kind in ("wh", "ap"):
-                        if get_setting(pid, "wh_en_" + kind, "0") != "1": continue
-                        lst = wh_get_list(pid, kind)
-                        if lst:
-                            idx = int(get_setting(pid, "wh_idx_" + kind, "0") or 0)
-                            set_setting(pid, "wh_idx_" + kind, str((idx + 1) % len(lst)))
-                    if get_setting(pid, "wh_en_wh", "0") == "1": wh_assign_one(pid, "wh")
-                    if get_setting(pid, "wh_en_ap", "0") == "1": wh_assign_one(pid, "ap")
-            except Exception as e: print("wh rotate err:", e)
+            if now_msk.weekday() == 0 and now_msk.hour == 0 and now_msk.minute == 0:
+                monday_str = now_msk.strftime("%Y-%m-%d")
+                try:
+                    with DB_LOCK:
+                        wh_peers = CONN.execute("SELECT DISTINCT peer_id FROM settings WHERE peer_id>=2000000000 AND ((key='wh_en_wh' AND value='1') OR (key='wh_en_ap' AND value='1'))").fetchall()
+                    for pr in wh_peers:
+                        pid = int(pr["peer_id"])
+                        if get_setting(pid, "wh_last_week", "") == monday_str: continue
+                        set_setting(pid, "wh_last_week", monday_str)
+                        for kind in ("wh", "ap"):
+                            if get_setting(pid, "wh_en_" + kind, "0") != "1": continue
+                            lst = wh_get_list(pid, kind)
+                            if lst:
+                                idx = int(get_setting(pid, "wh_idx_" + kind, "0") or 0)
+                                set_setting(pid, "wh_idx_" + kind, str((idx + 1) % len(lst)))
+                        if get_setting(pid, "wh_en_wh", "0") == "1": wh_assign_one(pid, "wh")
+                        if get_setting(pid, "wh_en_ap", "0") == "1": wh_assign_one(pid, "ap")
+                except Exception as e: print("wh rotate err:", e)
             with DB_LOCK:
                 peers = CONN.execute("SELECT DISTINCT peer_id FROM reminders").fetchall()
                 bday_peers = CONN.execute("SELECT DISTINCT peer_id FROM members").fetchall()
