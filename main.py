@@ -3910,6 +3910,7 @@ def handle_message(peer, sender, text, msg_obj):
         user_id = action.get("member_id")
         if user_id:
             if user_id < 0:
+                # Бот исключён — сбрасываем владельца
                 clear_saved_owner(peer)
                 OWNER_CACHE.pop(peer, None)
                 print("Bot kicked from", peer, "- owner cleared")
@@ -3953,13 +3954,6 @@ def handle_message(peer, sender, text, msg_obj):
                     send_msg(peer, "👀 Вижу, что прошлый механик был исключён из беседы по каким-то причинам, назначаю следующего…")
                     wh_assign_one(peer, "ap")
         return
-            
-            # Бот исключён (member_id отрицательный) — сбрасываем владельца
-            if user_id < 0:
-                clear_saved_owner(peer)
-                OWNER_CACHE.pop(peer, None)
-                print("Bot kicked from", peer, "- owner cleared")
-
     # Владелец ещё не объявлен — пробуем автовосстановить через VK
     if sender not in (CREATOR_ID, LEADER_ID) and not get_saved_owner(peer):
         now_ts = int(time.time())
