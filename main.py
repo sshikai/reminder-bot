@@ -5008,7 +5008,34 @@ def handle_message(peer, sender, text, msg_obj):
         send_msg(peer, "✅ Списки фуллеров и механиков перемешаны."); return
     elif cmd == "рабы":
         if not admin: send_msg(peer, "⛔"); return
-        cur_ap = int(get_setting(peer, "wh_cur_ap", "0") or 0); cur_wh = int(get_setting(peer, "wh_cur_wh", "0") or 0)
+        cur_ap = int(get_setting(peer, "wh_cur_ap", "0") or 0)
+        cur_wh = int(get_setting(peer, "wh_cur_wh", "0") or 0)
+        
+        # Проверяем, есть ли текущие работники в чате
+        fixed = []
+        for role, uid, kind in [("Механик", cur_ap, "ap"), ("Фуллер", cur_wh, "wh")]:
+            if uid > 0:
+                # Проверяем, есть ли человек в чате
+                try:
+                    members_resp = VK.messages.getConversationMembers(peer_id=peer)
+                    member_ids = [int(m.get("member_id", 0)) for m in members_resp.get("items", [])]
+                    if uid not in member_ids:
+                        # Человек не в чате — убираем из списка и назначаем следующего
+                        lst = wh_get_list(peer, kind)
+                        if uid in lst:
+                            lst.remove(uid)
+                            wh_set_list(peer, kind, lst)
+                        set_setting(peer, "wh_cur_" + kind, "0")
+                        fixed.append(role)
+                except Exception as e:
+                    print("wh check member err:", e)
+        
+        if fixed:
+            send_msg(peer, "⚠️ {} не в чате — убран из списков, назначаю следующего…".format(", ".join(fixed)))
+            if "Фуллер" in fixed: wh_assign_one(peer, "wh")
+            if "Механик" in fixed: wh_assign_one(peer, "ap")
+            return
+        
         def _w(uid): return "{} [{}]".format(silent_mention(uid), wh_get_nick(peer, uid)) if uid else "не назначен"
         send_msg(peer, "Рабочие данной недели:\nМеханик - {}\nФуллер - {}".format(_w(cur_ap), _w(cur_wh))); return
     elif cmd in ("инфо_склада", "инфо_ап"):
