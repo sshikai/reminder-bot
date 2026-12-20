@@ -3910,46 +3910,45 @@ def handle_message(peer, sender, text, msg_obj):
         user_id = action.get("member_id")
         if user_id:
             if user_id < 0:
-                # Бот исключён — сбрасываем владельца
                 clear_saved_owner(peer)
                 OWNER_CACHE.pop(peer, None)
                 print("Bot kicked from", peer, "- owner cleared")
             else:
-                # Проверяем, был ли кикнутый текущим фуллером или механиком
                 kicked_was_wh = False
                 kicked_was_ap = False
                 
-                # Проверяем фуллера
+                # Удаляем из списка фуллеров, если там есть
                 if get_setting(peer, "wh_en_wh", "0") == "1":
-                    cur_wh = int(get_setting(peer, "wh_cur_wh", "0") or 0)
-                    if cur_wh == user_id:
-                        kicked_was_wh = True
-                        fl = wh_get_list(peer, "wh")
-                        if user_id in fl:
-                            fl.remove(user_id)
-                            wh_set_list(peer, "wh", fl)
-                        set_setting(peer, "wh_cur_wh", "0")
+                    fl = wh_get_list(peer, "wh")
+                    if user_id in fl:
+                        fl.remove(user_id)
+                        wh_set_list(peer, "wh", fl)
+                        # Если был текущим фуллером — назначаем следующего
+                        cur_wh = int(get_setting(peer, "wh_cur_wh", "0") or 0)
+                        if cur_wh == user_id:
+                            kicked_was_wh = True
+                            set_setting(peer, "wh_cur_wh", "0")
                 
-                # Проверяем механика
+                # Удаляем из списка механиков, если там есть
                 if get_setting(peer, "wh_en_ap", "0") == "1":
-                    cur_ap = int(get_setting(peer, "wh_cur_ap", "0") or 0)
-                    if cur_ap == user_id:
-                        kicked_was_ap = True
-                        al = wh_get_list(peer, "ap")
-                        if user_id in al:
-                            al.remove(user_id)
-                            wh_set_list(peer, "ap", al)
-                        set_setting(peer, "wh_cur_ap", "0")
+                    al = wh_get_list(peer, "ap")
+                    if user_id in al:
+                        al.remove(user_id)
+                        wh_set_list(peer, "ap", al)
+                        cur_ap = int(get_setting(peer, "wh_cur_ap", "0") or 0)
+                        if cur_ap == user_id:
+                            kicked_was_ap = True
+                            set_setting(peer, "wh_cur_ap", "0")
                 
                 # Удаляем из members
                 with DB_LOCK: CONN.execute("DELETE FROM members WHERE user_id=? AND peer_id=?", (user_id, peer)); CONN.commit()
                 
-                # Если был фуллером — назначаем следующего
+                # Если был текущим фуллером — назначаем следующего
                 if kicked_was_wh:
                     send_msg(peer, "👀 Вижу, что прошлый фуллер был исключён из беседы по каким-то причинам, назначаю следующего…")
                     wh_assign_one(peer, "wh")
                 
-                # Если был механиком — назначаем следующего
+                # Если был текущим механиком — назначаем следующего
                 if kicked_was_ap:
                     send_msg(peer, "👀 Вижу, что прошлый механик был исключён из беседы по каким-то причинам, назначаю следующего…")
                     wh_assign_one(peer, "ap")
